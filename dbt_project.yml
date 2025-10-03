@@ -1,0 +1,41 @@
+name: 'project'
+version: '1.0.0'
+
+profile: 'project'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+flags:
+  require_explicit_package_overrides_for_builtin_materializations: false
+
+seeds:
+  project:
+    +schema: staging
+    +tags: seeds
+models:
+  +persist_docs:
+    relation: true
+    columns: true
+  +tags: demo
+  project:
+    intermediate:
+      +materialized: table
+      +schema: inter
+      +tags: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+      +tags: marts
+    reports:
+      +materialized: view
+      +schema: reports
+      +tags: reports
+    staging:
+      +schema: staging
+      +tags: staging

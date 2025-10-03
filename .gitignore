@@ -1,0 +1,15 @@
+profiles.yml
+.user.yml
+target/
+dbt_packages/
+package-lock.yml
+logs/
+
+edr_target
+
+.idea
+.venv
+
+~*.pptx
+
+.DS_Store

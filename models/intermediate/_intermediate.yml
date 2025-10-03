@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: int_denorm_nation
+    description: >
+      A unified view combining TPCH nation and region data with metadata.
+      Joins the base TPCH staging tables with custom metadata on nations and regions 
+      to provide enriched context, such as ISO codes, currency, EU membership, and region types.
+    columns:
+      - name: nation_id
+        description: "Unique identifier for each nation from the TPCH dataset."
+      - name: nation_name
+        description: "Name of the nation as provided in the TPCH source data."
+      - name: region_name
+        description: "Name of the region associated with the nation."
+      - name: nation_group
+        description: "Custom grouping or classification for the nation (e.g., Nordics, DACH)."
+      - name: currency
+        description: "Official currency used in the nation."
+      - name: iso_code
+        description: "ISO 3166-1 alpha-2 code representing the nation."
+      - name: is_in_eu
+        description: "Boolean flag indicating whether the nation is part of the European Union."
+      - name: nation_notes
+        description: "Additional notes or commentary about the nation."
+      - name: region_type
+        description: "Type classification of the region (e.g., Economic, Political)."
+      - name: region_code
+        description: "Custom or standardized code representing the region."
+      - name: has_operations
+        description: "Boolean flag indicating if the company operates in this region."
+      - name: region_notes
+        description: "Additional notes or commentary about the region."
+
+  - name: int_denorm_orders
+    description: >
+      An enriched orders dataset that combines core TPCH orders with customer data, 
+      order status metadata, and a derived return flag. Includes contextual fields 
+      such as human-readable order status, return info, and cleaned clerk ID.
+    columns:
+      - name: order_id
+        description: "Unique identifier of the order."
+      - name: order_status
+        description: "Single-character code indicating the status of the order (e.g., O for Open)."
+      - name: order_status_desc
+        description: "Human-readable description of the order status from metadata."
+      - name: order_date
+        description: "The date the order was placed."
+      - name: order_priority
+        description: "Priority level assigned to the order."
+      - name: clerk_id
+        description: "Cleaned numeric identifier for the order clerk (parsed from `Clerk#`)."
+      - name: total_price
+        description: "Total price for the order."
+      - name: comment
+        description: "Free-text comment associated with the order."
+      - name: has_return
+        description: "Boolean flag indicating whether any items in the order were returned."
+      - name: customer_name
+        description: "Name of the customer who placed the order."
+      - name: customer_account_balance
+        description: "Current account balance of the customer."
+      - name: customer_market_segment
+        description: "Market segment classification for the customer."
+      - name: customer_nation_id
+        description: "Identifier linking the customer to their nation of origin."
+
+  - name: int_denorm_partsupp
+    description: >
+      A joined and enriched view of part-supplier relationships from the TPCH dataset. 
+      Combines the `partsupp` table with additional context from `part` and `supplier` to 
+      support analytical use cases such as cost analysis, sourcing, and inventory management.
+    columns:
+      - name: part_id
+        description: "Unique identifier for the part."
+      - name: supplier_id
+        description: "Unique identifier for the supplier."
+      - name: available_quantity
+        description: "Quantity of the part available from the supplier."
+      - name: supply_cost
+        description: "Cost the supplier charges to supply the part."
+
+      - name: part_name
+        description: "Name of the part."
+      - name: part_type
+        description: "Type or category classification of the part."
+      - name: part_size
+        description: "Size attribute of the part."
+      - name: part_container
+        description: "Type of container used to package the part."
+      - name: part_retail_price
+        description: "Suggested retail price for the part."
+      - name: part_manufacturer
+        description: "Manufacturer of the part."
+      - name: part_brand
+        description: "Brand name of the part."
+
+      - name: supplier_name
+        description: "Name of the supplier providing the part."
+      - name: supplier_address
+        description: "Address of the supplier."
+      - name: supplier_nation_id
+        description: "Identifier of the nation the supplier is located in."
+      - name: supplier_phone_number
+        description: "Contact phone number for the supplier."
+      - name: supplier_account_balance
+        description: "Current account balance of the supplier."
